@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>永達保經 首席經理｜守護豐盛 尊榮財富管理</title>
+    <style>
+        /* =========================================
+           1. 基礎設定 (高對比、大字體 18px以上)
+           ========================================= */
+        :root {
+            /* 主色調：金、杏、玫瑰粉、寶石紅 */
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-dark: #3e2723; /* 深咖啡色，確保高對比易讀 */
+            --text-gold: #b8860b;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            font-size: 18px; /* 基礎字體大小，遠大於 12pt，長者友善 */
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* =========================================
+           2. 液態流體背景 (Apple Liquid Glass 背景)
+           ========================================= */
+        .liquid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            /* 流體漸層設定 */
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 20%, #f5d3cb 50%, #f2c2b3 80%, #e8baaa 100%);
+            background-size: 400% 400%;
+            animation: liquidFlow 15s ease infinite;
+        }
+
+        @keyframes liquidFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =========================================
+           3. 網頁標題區塊
+           ========================================= */
+        header {
+            margin-top: 50px;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+        
+        h1 {
+            font-size: 2.2rem; /* 超大標題 */
+            font-weight: bold;
+            color: #8b0000; /* 寶石紅 */
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #5d4037;
+        }
+
+        /* =========================================
+           4. 八卦主選單區塊 (CSS Grid 4x2 排版)
+           ========================================= */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 電腦版 4 欄 */
+            gap: 25px;
+            max-width: 1200px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        /* 響應式設計：平板變 2 欄，手機變 1 欄 */
+        @media (max-width: 992px) {
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+
+        /* =========================================
+           5. 液態毛玻璃卡片 (Glassmorphism)
+           ========================================= */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(139, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 互動效果：滑鼠懸浮時放大並增加光澤 */
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 15px 40px 0 rgba(184, 134, 11, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.6);
+        }
+
+        /* 卡片內文字設計 */
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #7b1fa2; /* 高對比深紫色/紅色系 */
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+        }
+
+        .card-desc {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #3e2723;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-background"></div>
+
+    <header>
+        <h1>永達保經 首席經理</h1>
+        <p class="subtitle">保泰持盈，守護豐盛｜跨世代頂級資產保全</p>
+    </header>
+
+    <div class="grid-container">
+        
+        <div class="glass-card" onclick="openService('家族傳承辦公室')">
+            <div class="card-icon">☰</div>
+            <h2 class="card-title">1. 乾 (天)<br>家族傳承辦公室</h2>
+            <div class="card-desc">宏觀格局與跨世代大額壽險佈局</div>
+        </div>
+
+        <div class="glass-card" onclick="openService('尊榮財富諮詢')">
+            <div class="card-icon">☱</div>
+            <h2 class="card-title">2. 兌 (澤)<br>尊榮財富諮詢</h2>
+            <div class="card-desc">VIP一對一諮詢與保單健診申請</div>
+        </div>
+
+        <div class="glass-card" onclick="openService('最新財稅洞察')">
+            <div class="card-icon">☲</div>
+            <h2 class="card-title">3. 離 (火)<br>最新財稅洞察</h2>
+            <div class="card-desc">市場變動與稅務法規即時解析</div>
+        </div>
+
+        <div class="glass-card" onclick="openService('菁英團隊招募')">
+            <div class="card-icon">☳</div>
+            <h2 class="card-title">4. 震 (雷)<br>菁英團隊招募</h2>
+            <div class="card-desc">尋找事業「配主」，強強聯手</div>
+        </div>
+
+        <div class="glass-card" onclick="openService('多元資產配置')">
+            <div class="card-icon">☴</div>
+            <h2 class="card-title">5. 巽 (風)<br>多元資產配置</h2>
+            <div class="card-desc">靈活規劃退休與長效現金流</div>
+        </div>
+
+        <div class="glass-card" onclick="openService('醫療風險防護')">
+            <div class="card-icon">☵</div>
+            <h2 class="card-title">6. 坎 (水)<br>醫療風險防護</h2>
+            <div class="card-desc">重疾與長照突發風險防護網建構</div>
+        </div>
+
+        <div class="glass-card" onclick="openService('信託與資產隔離')">
+            <div class="card-icon">☶</div>
+            <h2 class="card-title">7. 艮 (山)<br>信託與資產隔離</h2>
+            <div class="card-desc">保單指定受益人與信託防火牆</div>
+        </div>
+
+        <div class="glass-card" onclick="openService('關於首席與平台')">
+            <div class="card-icon">☷</div>
+            <h2 class="card-title">8. 坤 (地)<br>關於首席與平台</h2>
+            <div class="card-desc">個人榮譽軌跡與客觀經紀人優勢</div>
+        </div>
+
+    </div>
+
+    <script>
+        // 設定點擊卡片後的互動效果
+        function openService(serviceName) {
+            // 目前先以彈出視窗示範，未來可替換為連結到您的各個子網頁
+            // 例如：window.location.href = "service1.html";
+            alert('歡迎進入首席專屬服務：\n\n【 ' + serviceName + ' 】\n\n請稍候，將由專人為您提供最新資訊。');
+        }
+    </script>
+
+</body>
+</html>
